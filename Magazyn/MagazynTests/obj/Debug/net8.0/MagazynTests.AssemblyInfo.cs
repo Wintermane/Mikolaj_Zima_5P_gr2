@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MagazynTests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56c16796383794ae1d73f2904e505b4065b2a8db")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16c93c712558636882e5dd5a28be7f5228749cbf")]
 [assembly: System.Reflection.AssemblyProductAttribute("MagazynTests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MagazynTests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

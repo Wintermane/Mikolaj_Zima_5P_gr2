@@ -121,5 +121,55 @@ namespace Magazyn
             string wynikNieznaleziono = m1.Wez_pierwszy(1);
             Assert.Equal("Not Selected Item For Takeout. Select 0 for rock, 1 for paper, or 2 for scizzors.", wynikNieznaleziono);
         }
+        //Testy Akceptacyjne
+
+        [Fact]
+        public void Test10()
+        {
+            Magazyn mG = new Magazyn(2, 2, 2);
+            mG.Wyczysc_wszystko();
+
+            Produkt t1 = new Produkt("Monitor 27 cali", 899.99);
+            Produkt t2 = new Produkt("Klawiatura mechaniczna", 249.50);
+            Produkt t3 = new Produkt("Mysz bezprzewodowa", 129.00);
+
+            string l1 = mG.Wloz_pierwszy(t1);
+            string s2 = mG.Wloz_wybrany(1, 0, 1, t2);
+            string l3 = mG.Wloz_pierwszy(t3);
+
+            Assert.Equal("0, 0, 0", l1);
+            Assert.Equal("Wlozono Klawiatura mechaniczna", s2);
+            Assert.Equal("0, 0, 1", l3);
+
+            string w1 = mG.Wez_wybrany(0, 0, 0);
+            string w2 = mG.Wez_wybrany(1, 0, 1);
+
+            Assert.Equal("Wziêto Monitor 27 cali", w1);
+            Assert.Equal("Wziêto Klawiatura mechaniczna", w2);
+
+            Assert.Null(mG.pulka[0, 0, 0]);
+            Assert.Null(mG.pulka[1, 0, 1]);
+            Assert.Equal("Mysz bezprzewodowa", mG.Pokazpulke(0, 0, 1));
+        }
+
+        [Fact]
+        public void Test11()
+        {
+
+            Magazyn m = new Magazyn(1, 2, 2);
+
+            
+            m.Wloz_pierwszy(0); // rock
+            m.Wloz_pierwszy(1); // paper
+            m.Wloz_pierwszy(2); // scizzors
+
+            m.Wyczysc_wszystko();
+
+            string p = m.Wez_wybrany(0, 0, 0);
+            Assert.Equal("Pu³ka by³a pusta", p);
+
+            string ne = m.Wloz_pierwszy(new Produkt("Skaner kodow", 450.00));
+            Assert.Equal("0, 0, 0", ne);
+        }
     }
 }
